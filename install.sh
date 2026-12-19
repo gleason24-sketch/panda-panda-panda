@@ -29,6 +29,21 @@ if [ -d "${HOME}/.codex" ]; then
   echo "Installed Codex skill: $CODEX_SKILLS_DIR/panda-panda-panda"
 fi
 
+# Panda Studio launcher (double-click on macOS)
+LAUNCHER="$PPP_HOME/Panda Studio.command"
+cat > "$LAUNCHER" <<'LAUNCH'
+#!/bin/bash
+cd "$HOME"
+export PATH="$HOME/.local/bin:$HOME/.claude/local:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f "$HOME/.panda-panda-panda/printer.env" ] && source "$HOME/.panda-panda-panda/printer.env"
+exec python3 "$HOME/.panda-panda-panda/scripts/panda_studio.py" "$@"
+LAUNCH
+chmod +x "$LAUNCHER"
+if [ -d "$HOME/Desktop" ]; then
+  cp "$LAUNCHER" "$HOME/Desktop/Panda Studio.command"
+  echo "Added Panda Studio to your Desktop (double-click to open)."
+fi
+
 echo ""
 echo "Running environment doctor..."
 python3 "$PPP_HOME/scripts/bambu_preflight.py" doctor || true

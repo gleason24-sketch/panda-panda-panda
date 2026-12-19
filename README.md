@@ -20,6 +20,17 @@ Here is a real example we one-shotted using this skill: a 4-spool HueForge ("oil
 
 Built on a Bambu Lab P2S + AMS 2 Pro (`0.4 mm` nozzle), with bundled official Bambu Studio profiles for 11 Bambu Lab printers: P2S, X1 Carbon, X1E, P1S, P1P, A1, A1 mini, H2S, H2D, H2D Pro, and H2C (see [Printer support](#printer-support)). All core scripts under `scripts/` run on Python 3.9+ stdlib with zero pip dependencies.
 
+## Panda Studio: talk, preview, print
+
+Panda Studio is a simple page on top of the agent skill for people who don't want to live in a terminal.
+
+1. Open it (double-click **Panda Studio** on your Desktop after `./install.sh`, or run `python3 ~/.panda-panda-panda/scripts/panda_studio.py --printer p1s`).
+2. Hit the mic and describe what you want, for example "a paper towel holder with a removable duck on top that screws on with threads."
+3. Watch the part show up in 3D. Spin it, ask for changes out loud ("make the duck bigger"), or drag the sliders when the part has them.
+4. Hit **Print it**. Claude runs the full Panda print workflow (pack, checks, zero-warning slice, bed camera check, send) and stops to tell you if anything needs your hands.
+
+Behind the page, Panda Studio runs Claude Code (`claude -p`) in `~/PandaStudio` with the panda-panda-panda skill, keeps one conversation per design, and never prints unless you press **Print it** and confirm. Designs are saved in `~/PandaStudio/current`, and **New design** moves the old one to `~/PandaStudio/history`. It needs Claude Code installed and signed in, and runs only on `localhost`.
+
 ## How the pipeline works
 
 AI-generated 3D prints fail in predictable ways: tiny figurines smear into confetti, single-view 2D photo projections wreck faces, `0.24 mm` horizontal layers turn eyes into bullseye rings, thin white shells turn pink over red cores, missed-RFID AMS slots print the wrong color, and absolute CLI `--export-3mf` paths drop sliced archives.
