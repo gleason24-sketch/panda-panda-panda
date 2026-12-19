@@ -34,6 +34,8 @@ LAUNCHER="$PPP_HOME/Panda Studio.command"
 cat > "$LAUNCHER" <<'LAUNCH'
 #!/bin/bash
 cd "$HOME"
+export PATH="$HOME/.local/bin:$HOME/.claude/local:/opt/homebrew/bin:/usr/local/bin:$PATH"
+[ -f "$HOME/.panda-panda-panda/printer.env" ] && source "$HOME/.panda-panda-panda/printer.env"
 exec python3 "$HOME/.panda-panda-panda/scripts/panda_studio.py" "$@"
 LAUNCH
 chmod +x "$LAUNCHER"
